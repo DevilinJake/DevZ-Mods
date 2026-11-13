@@ -20,3 +20,4 @@ HouseRaidRules    3829986096
 BarrelStorage     3830105193
 BatteryLife       3830178347
 GPSArrowFix       3832246830
+RAAddon           3838833347

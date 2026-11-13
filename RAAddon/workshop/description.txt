@@ -1,6 +1,6 @@
 Gives RA Base Building a settings file for admins, and adds to it: desk modules from any item, an HQ dashboard, a Discord raid alarm per team, sleeping bags and respawning, a workbench with its own menu, code locks for any car, door and gate limits, material drops, free placement and more. RA itself is loaded unchanged from the Workshop.
 
-Made for [url=[RAID ROYALE LINK]]Raid Royale[/url], and works on any RA server.
+Made for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3838837395]Raid Royale[/url], and works on any RA server.
 
 [h2]What's inside[/h2]
 [list]
