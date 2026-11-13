@@ -2,7 +2,7 @@
 
     python make_preview.py
 
-Uses tools\workshop_preview.py for the card and adds six small pictures of its own, one per part of the
+Uses tools/workshop_preview.py for the card and adds six small pictures of its own, one per part of the
 addon: settings, building, raid alarm, sleeping bag, workbench, car code lock. Everything is drawn here:
 no art or logo from RA Base Building. Needs Pillow and numpy.
 """
