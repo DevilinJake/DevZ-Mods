@@ -1,0 +1,47 @@
+Gives RA Base Building a settings file for admins, and adds to it: desk modules from any item, an HQ dashboard, a Discord raid alarm per team, sleeping bags and respawning, a workbench with its own menu, code locks for any car, door and gate limits, material drops, free placement and more. RA itself is loaded unchanged from the Workshop.
+
+Made for [url=[RAID ROYALE LINK]]Raid Royale[/url], and works on any RA server.
+
+[h2]What's inside[/h2]
+[list]
+[*] [b]One settings file:[/b] decay and upkeep, desk radius and players, build costs and tools, height limit, no-build zones, raid damage, raid hours, dismantling and recipes. Most numbers start as RA's own.
+[*] [b]Desk modules:[/b] any item can upgrade a desk: a bigger territory, more players, 10x10 storage, a workbench or a raid alarm. You choose the items and how players find them.
+[*] [b]HQ dashboard:[/b] authorised players see the desk's modules, upkeep, doors and gates in one place.
+[*] [b]Discord raid alarm:[/b] each team adds its own webhook on the dashboard and hears when an enemy hits anything in its territory, with the base's map position. A separate staff webhook hears about every raid on every base.
+[*] [b]Sleeping bags and respawning:[/b] lay out a bag in your territory and come back there, or at your desk. Cooldowns grow if you respawn again and again.
+[*] [b]Workbench:[/b] a desk module with its own menu. Queue jobs, walk away, collect later. Restarts don't lose them. Ammo for every gun, from gunpowder.
+[*] [b]Car code locks:[/b] RA's code lock fits any car, other mods' cars too. Forcing one takes a lockpick, and the horn goes off.
+[*] [b]Limits:[/b] doors and gates per territory, territories that can't overlap, and the server checking where things are really placed.
+[*] [b]Free placement:[/b] (off by default) walls and other snap-only parts can go anywhere, and Shift turns them slowly.
+[/list]
+
+[h2]Server setup[/h2]
+[list]
+[*] Load order: [b]@CF;@Dabs;@RA_BaseBuilding;@DevZ_RAAddon[/b], on the server and for players. Without RA the server refuses to start.
+[*] Keys: [b]DevZ.bikey[/b] from this mod, beside RA's and Dabs's, in your [b]keys[/b] folder.
+[*] Settings: [b]profiles\DevZ_RAAddon\Settings.json[/b], written on first start, server only. Restart after editing.
+[*] Loot: copy [b]extras\types.xml[/b] into your mission and add it through [b]cfgeconomycore.xml[/b], beside RA's own.
+[*] Other mods that handle spawning, such as Expansion's Spawn Selection, may fight with the respawning. Switch one off.
+[/list]
+
+[h2]Required mods[/h2]
+[list]
+[*] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1559212036]Community Framework[/url]
+[*] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2545327648]Dabs Framework[/url]
+[*] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3173739565]RA Base Building[/url]
+[/list]
+
+[h2]Credits[/h2]
+[list]
+[*] [b]RA Base Building[/b] is by its own authors and isn't part of this mod. None of its files are in it, and this mod isn't made by or affiliated with them.
+[*] [b]Sleeping bag:[/b] the models and textures are Zenarchist's, from [url=https://github.com/ZenarchistCode/ZenSleepV2]ZenSleepV2[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3468961047]Zen's Sleeping Mod[/url], used as his readme allows, under his terms.
+[*] [b]Workbench recipes:[/b] the default numbers follow Rearmed's server pack, except ammo. No code or art of theirs.
+[/list]
+
+[h2]Links[/h2]
+[list]
+[*] Every setting, and the source: [url=https://github.com/DevilinJake/DevZ-Mods/tree/main/RAAddon]GitHub[/url]
+[*] More DevZ mods: [url=https://github.com/DevilinJake/DevZ-Mods]DevZ-Mods[/url]
+[/list]
+
+[b]Licence: MIT[/b] (the sleeping bag keeps Zenarchist's terms). Use it, change it and repack it, including in your own server pack. A credit is appreciated but not required.
