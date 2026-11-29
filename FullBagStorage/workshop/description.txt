@@ -1,0 +1,33 @@
+Put a backpack with things still in it into a car, a tent, a barrel or a crate. In vanilla a bag has to be emptied before it fits in storage; with this mod it goes in loaded.
+
+[list]
+[*] Works for any clothing with space in it: backpacks, vests, jackets, trousers and pouches, vanilla or modded.
+[*] [b]One level deep.[/b] A loaded bag in a storage, and that's it: never a bag in a bag, nothing can be added to a bag while it is stored, and a barrel holding a loaded bag can't go inside another container. Take the bag out to use what's in it.
+[*] [b]Admins choose the storage[/b]: a whitelist of what takes loaded bags, a blacklist for exceptions and a blacklist of bags, all in one settings file on the server. The server sends the lists to players as they join, so nobody rebuilds or repacks anything.
+[*] Stored loot survives restarts, and changing a list never deletes anything: bags already stored keep their contents.
+[/list]
+
+[h2]Default settings[/h2]
+[list]
+[*] Storage that takes loaded bags: every [b]vehicle[/b] (cars, trucks, boats), every [b]tent[/b] and shelter, and [b]barrels, sea chests and wooden crates[/b]. The storage has to be placed, not carried.
+[*] A stored bag holds plain items only: a backpack with a filled protector case or ammo box inside won't go in until the case is emptied or taken out. Set [b]AllowFilledContainersInside[/b] to 1 to allow it.
+[*] Settings file: [b]<profiles>\DevZ_FullBagStorage\Config.json[/b]. Change it with the server stopped; no rebuild needed.
+[*] Before removing the mod for good, have players unpack: without it the game empties loaded bags found in storage at the next restart. Setting [b]Enabled[/b] to 0 is safe.
+[/list]
+
+[h2]Server setup[/h2]
+[list]
+[*] Add it to [b]-mod=[/b] (players need it too; they download it automatically when they join).
+[*] Copy [b]keys\DevZ.bikey[/b] from the mod folder into your server's [b]keys[/b] folder.
+[/list]
+
+[h2]Works with your other mods[/h2]
+Bags and clothing from any mod work as they are, and so do modded vehicles, tents and containers built on the vanilla ones. Storage a mod builds from scratch (lockers, safes, shelves) is one line in the whitelist: add its class name, for example [b]ExpansionSafeBase[/b] for DayZ Expansion's safes. A name your server doesn't have is ignored, so one list can serve several servers.
+
+[h2]Links[/h2]
+[list]
+[*] Details and source: [url=https://github.com/DevilinJake/DevZ-Mods/tree/main/FullBagStorage]GitHub[/url]
+[*] More DevZ mods: [url=https://github.com/DevilinJake/DevZ-Mods]DevZ-Mods[/url]
+[/list]
+
+[b]Licence: MIT.[/b] Use it, change it and repack it, including in your own server pack. A credit is appreciated but not required.

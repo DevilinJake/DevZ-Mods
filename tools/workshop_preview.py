@@ -9,7 +9,7 @@ MH-6 Little Bird) and landrover_silhouette.png (a Defender 110).
     card(["Ammo", "Stacks"], (214, 157, 70), "ammo", seed=10, path="preview.png")
 
 Pictograms: inventory, ammo, weapon, combine, recipes, repair, autostack, infected, transfer, crash,
-autorun, satchel, codelock, houseraid, barrelrack, battery, gps.\nA bundle card takes a list of (pictogram, accent) pairs instead of a name and draws one small
+autorun, satchel, codelock, houseraid, barrelrack, battery, gps, fullbag.\nA bundle card takes a list of (pictogram, accent) pairs instead of a name and draws one small
 tile per mod, each in that mod's colour.
 """
 import math
@@ -649,6 +649,26 @@ class Pict:
         r, bx, byy = 15, 82, 30
         self.d.ellipse(self.p(bx - r, byy - r, bx + r, byy + r), fill=self.accent)
         self.tick(bx, byy, s=7, color=DARK, w=4.5)
+
+    def fullbag(self):
+        """a backpack with every slot still full, half-way down into an open wooden crate, and a
+        tick badge: it goes in loaded"""
+        left, right, top, bottom = 12, 88, 60, 95
+        # the crate's back wall and open rim, behind the bag
+        self.d.polygon(self.p(left + 7, top - 9, right - 7, top - 9, right, top, left, top),
+                       fill=(0, 0, 0, 150), outline=self.fg, width=self.lw(2.4))
+        # the bag: its lower third disappears behind the crate's front
+        self.backpack(31, 12, 38, 62, (20, 22, 26, 235), self.fg, cells=(3, 3))
+        # the crate's front: three planks and two corner battens
+        self.d.rectangle(self.p(left, top, right, bottom), fill=(26, 24, 22, 255), outline=self.fg, width=self.lw(2.6))
+        for y in (top + 11.7, top + 23.3):
+            self.d.line(self.p(left, y, right, y), fill=self.fg + (120,), width=self.lw(1.6))
+        for x in (left + 9, right - 9):
+            self.d.line(self.p(x, top, x, bottom), fill=self.fg + (170,), width=self.lw(2))
+        # a tick badge
+        r, bx, byy = 14, 85, 25
+        self.d.ellipse(self.p(bx - r, byy - r, bx + r, byy + r), fill=self.accent)
+        self.tick(bx, byy, s=6.5, color=DARK, w=4.5)
 
     def tiles(self, items):
         """A bundle: one small card-like tile per mod, each with that mod's own pictogram and

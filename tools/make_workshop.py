@@ -244,6 +244,22 @@ MODS = {
             "No settings file: there's nothing for admins to set.",
         ],
     ),
+    "FullBagStorage": (
+        "Full Bag\nStorage", (198, 148, 96),
+        "Put a backpack with things still in it into a car, a tent, a barrel or a crate. In vanilla a bag has to be emptied before it fits in storage; with this mod it goes in loaded.",
+        [
+            "Works for any clothing with space in it: backpacks, vests, jackets, trousers and pouches, vanilla or modded.",
+            "[b]One level deep.[/b] A loaded bag in a storage, and that's it: never a bag in a bag, nothing can be added to a bag while it is stored, and a barrel holding a loaded bag can't go inside another container. Take the bag out to use what's in it.",
+            "[b]Admins choose the storage[/b]: a whitelist of what takes loaded bags, a blacklist for exceptions and a blacklist of bags, all in one settings file on the server. The server sends the lists to players as they join, so nobody rebuilds or repacks anything.",
+            "Stored loot survives restarts, and changing a list never deletes anything: bags already stored keep their contents.",
+        ],
+        [
+            "Storage that takes loaded bags: every [b]vehicle[/b] (cars, trucks, boats), every [b]tent[/b] and shelter, and [b]barrels, sea chests and wooden crates[/b]. The storage has to be placed, not carried.",
+            "A stored bag holds plain items only: a backpack with a filled protector case or ammo box inside won't go in until the case is emptied or taken out. Set [b]AllowFilledContainersInside[/b] to 1 to allow it.",
+            "Settings file: [b]<profiles>\\DevZ_FullBagStorage\\Config.json[/b]. Change it with the server stopped; no rebuild needed.",
+            "Before removing the mod for good, have players unpack: without it the game empties loaded bags found in storage at the next restart. Setting [b]Enabled[/b] to 0 is safe.",
+        ],
+    ),
 }
 
 # Server-side mods: loaded with -servermod, players never download them
@@ -268,6 +284,7 @@ SCANS = {
     "HouseCodeLock": None,
     "BarrelStorage": None,
     "GPSArrowFix": None,
+    "FullBagStorage": None,
     "BatteryLife": "the batteries and gas canisters from any mod (Expansion's helicopter battery, for example)",
 }
 
@@ -279,6 +296,7 @@ NO_SCAN = {
     "AutoRun": "Works on any map with any other mods: it changes no items and no settings. Nothing to set up.",
     "SatchelSoundFix": "Works alongside any other Expansion add-on: it only touches the satchel's beep. Nothing to set up.",
     "GPSArrowFix": "Works alongside any other Expansion add-on: it only touches the GPS mini-map's player arrow. Nothing to set up.",
+    "FullBagStorage": "Bags and clothing from any mod work as they are, and so do modded vehicles, tents and containers built on the vanilla ones. Storage a mod builds from scratch (lockers, safes, shelves) is one line in the whitelist: add its class name, for example [b]ExpansionSafeBase[/b] for DayZ Expansion's safes. A name your server doesn't have is ignored, so one list can serve several servers.",
     "HouseCodeLock": "Needs [b]DayZ Expansion[/b] (the Bundle or Base Building): load it after Expansion in -mod=. Works on any map with rebuildable vanilla houses. Expansion's code locks on gates, walls, tents and safes work exactly as before. When Expansion adds house doors itself, remove this mod.",
     "BarrelStorage": "Works on any map. Barrels from other mods that are built on the vanilla barrel fit the rack too. Don't load it next to the original INVICTUZ_Barrel_Storage: they use the same item names.",
     "HouseRaidRules": "Works on any map with vanilla house rebuilding, next to Ninjins Raid Extension's own rules for fences, gates, towers and tents. With Expansion Base Building loaded, raid hours follow Expansion's RaidSettings.json, so the house parts open and close with Expansion's walls. The sledgehammer and dismantling are actions, not hits: block ActionDestroyPart and ActionDismantlePart in Ninjins Core's ActionsManager.json for your PvE and safe zones, as you would for any base.",
@@ -311,6 +329,7 @@ PICTOGRAMS = {
     "BarrelStorage": "barrelrack",      # a rack, three shelves of two barrels in the vanilla colours
     "BatteryLife": "battery",           # a 9V battery full of charge with a bolt, x2 badge
     "GPSArrowFix": "gps",               # a GPS handset, its map screen showing the player arrow, a tick
+    "FullBagStorage": "fullbag",        # a backpack, its slots still full, being lowered into an open crate, a tick
 }
 
 # Mods based on someone else's work: shown in a Credits section, and the licence line says so
