@@ -3,14 +3,24 @@
 	<inputs>
 		<actions>
 			<input name="UADevZAutoRun" loc="Auto run (press to start or stop)" />
+			<input name="UADevZAutoRunFaster" loc="Auto run: faster (walk, jog, sprint)" />
+			<input name="UADevZAutoRunSlower" loc="Auto run: slower (sprint, jog, walk)" />
 		</actions>
 		<sorting name="devz" loc="DevZ Mods">
 			<input name="UADevZAutoRun" />
+			<input name="UADevZAutoRunFaster" />
+			<input name="UADevZAutoRunSlower" />
 		</sorting>
 	</inputs>
 	<preset>
 		<input name="UADevZAutoRun">
 			<btn name="kZ" />
+		</input>
+		<input name="UADevZAutoRunFaster">
+			<btn name="kLShift" />
+		</input>
+		<input name="UADevZAutoRunSlower">
+			<btn name="kLControl" />
 		</input>
 	</preset>
 </modded_inputs>

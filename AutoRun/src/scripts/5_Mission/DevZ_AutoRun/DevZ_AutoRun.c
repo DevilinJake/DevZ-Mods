@@ -1,6 +1,7 @@
 // Press the Auto Run key and the player keeps moving forward at the speed they had: walking,
 // jogging or sprinting (jogging if they stood still). Any movement key, or the key again,
-// stops it. Jumping, vaulting and changing stance don't.
+// stops it. Jumping, vaulting and changing stance don't. While it's on, the Faster and Slower
+// keys (Left Shift and Left Ctrl unless rebound) step the speed up or down: walk, jog, sprint.
 //
 // Runs on the client only. The movement override itself is set in PlayerBase
 // (4_World\DevZ_AutoRun\PlayerBase.c), on this side and, by RPC, on the server.
@@ -8,16 +9,28 @@ class DevZ_AutoRun
 {
 	static const string INPUT = "UADevZAutoRun";
 
+	static const string INPUT_FASTER = "UADevZAutoRunFaster";
+	static const string INPUT_SLOWER = "UADevZAutoRunSlower";
+
 	protected UAInput m_Toggle;
+	protected UAInput m_Faster;
+	protected UAInput m_Slower;
+	protected UAInput m_WalkToggle;		// vanilla's walk toggle (double-tap Ctrl), switched off while auto-running
 	protected UAInput m_Forward;
 	protected UAInput m_Back;
 	protected UAInput m_Left;
 	protected UAInput m_Right;
 
 	protected PlayerBase m_Player;		// the character auto-running: a new one (after death) starts off
-	protected int m_Speed;				// what was asked for: 1 walk, 2 jog, 3 sprint; 0 = off
+	protected int m_Speed;				// what is asked for: 1 walk, 2 jog, 3 sprint; 0 = off
 	protected int m_Applied;			// what is in force right now (sprint drops to jog without stamina)
 	protected ref HumanMovementState m_State = new HumanMovementState();
+
+	void ~DevZ_AutoRun()
+	{
+		// Leaving the server mid-run: don't leave vanilla's walk toggle switched off
+		BlockWalkToggle(false);
+	}
 
 	// Called every frame by MissionGameplay. While auto-run is off, this is one key check.
 	void Update()
@@ -62,22 +75,35 @@ class DevZ_AutoRun
 			return;
 		}
 
-		// Sprint ends with the stamina and comes back with it, the way holding Shift does
-		if (m_Speed == DayZPlayerConstants.MOVEMENTIDX_SPRINT)
+		// Faster / Slower: one step per press, walk <-> jog <-> sprint. Not with a screen open:
+		// the inventory uses Shift and Ctrl for its own clicks.
+		if (!menu && keysFree)
 		{
-			int speed = DayZPlayerConstants.MOVEMENTIDX_SPRINT;
+			if (m_Faster.LocalPress() && m_Speed < DayZPlayerConstants.MOVEMENTIDX_SPRINT)
+				m_Speed++;
+			else if (m_Slower.LocalPress() && m_Speed > DayZPlayerConstants.MOVEMENTIDX_WALK)
+				m_Speed--;
+		}
+
+		// Sprint ends with the stamina and comes back with it, the way holding Shift does
+		int speed = m_Speed;
+		if (speed == DayZPlayerConstants.MOVEMENTIDX_SPRINT)
+		{
 			HumanInputController hic = player.GetInputController();
 			if (hic && hic.LimitsIsSprintDisabled())
 				speed = DayZPlayerConstants.MOVEMENTIDX_RUN;
-			if (speed != m_Applied)
-				Apply(speed);
 		}
+		if (speed != m_Applied)
+			Apply(speed);
 	}
 
 	protected void Init()
 	{
 		UAInputAPI api = GetUApi();
 		m_Toggle = api.GetInputByName(INPUT);
+		m_Faster = api.GetInputByName(INPUT_FASTER);
+		m_Slower = api.GetInputByName(INPUT_SLOWER);
+		m_WalkToggle = api.GetInputByName("UAWalkRunToggle");
 		m_Forward = api.GetInputByName("UAMoveForward");
 		m_Back = api.GetInputByName("UAMoveBack");
 		m_Left = api.GetInputByName("UAMoveLeft");
@@ -108,6 +134,7 @@ class DevZ_AutoRun
 		m_Player = player;
 		m_Speed = speed;
 		Apply(speed);
+		BlockWalkToggle(true);
 	}
 
 	protected void Stop()
@@ -122,6 +149,16 @@ class DevZ_AutoRun
 		m_Player = null;
 		m_Speed = 0;
 		m_Applied = 0;
+		BlockWalkToggle(false);
+	}
+
+	// Vanilla toggles walking on a double-tap of Ctrl. Tapping Slower twice (sprint to walk)
+	// would flip that too, and the player would find themselves walking after auto-run ends,
+	// so the toggle is switched off for as long as auto-run is on.
+	protected void BlockWalkToggle(bool block)
+	{
+		if (m_WalkToggle)
+			m_WalkToggle.ForceDisable(block);
 	}
 
 	// Sets the override on this side and tells the server to set the same one (0 clears it)

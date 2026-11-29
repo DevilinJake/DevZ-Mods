@@ -2,6 +2,7 @@ Press a key and keep moving forward at the speed you have: walking, jogging or s
 
 [list]
 [*] Keeps the speed you had when you pressed the key (jog if you were standing still). Sprint ends with your stamina and comes back with it, as it does when you hold Shift.
+[*] Change speed on the go: [b]Left Shift[/b] steps up (walk, jog, sprint), [b]Left Ctrl[/b] steps down. One tap per step.
 [*] Stops on W, A, S, D, the key again, death, being knocked out, being restrained, getting into a vehicle, and menus you can't walk in (Esc, traders).
 [*] Doesn't stop for jumping, vaulting, crouching or going prone, the inventory, the map or typing in chat: you carry on, the way you would with W held.
 [*] Multiplayer-safe: the server is told the same state as your game, so you're never pulled back.
@@ -9,7 +10,7 @@ Press a key and keep moving forward at the speed you have: walking, jogging or s
 
 [h2]Default settings[/h2]
 [list]
-[*] Key: [b]Z[/b]. Change it in Options > Controls, under [b]DevZ Mods[/b]. (On a keyboard, vanilla doesn't use Z. Running Expansion? Its own auto-run is on Z too: switch one of them off.)
+[*] Keys: [b]Z[/b] to start and stop, [b]Left Shift[/b] faster, [b]Left Ctrl[/b] slower. Change them in Options > Controls, under [b]DevZ Mods[/b]. (On a keyboard, vanilla doesn't use Z. Running Expansion? Its own auto-run is on Z too: switch one of them off.)
 [*] No settings file: there's nothing for admins to set.
 [/list]
 
