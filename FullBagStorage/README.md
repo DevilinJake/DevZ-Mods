@@ -43,10 +43,12 @@ The storage also has to be **placed**: standing in the world, or attached to som
 ## The one-level rules
 
 1. **Never into clothing or onto another bag.** Only into storage on the whitelist.
-2. **A stored bag holds plain items only.** A backpack with a *filled* protector case, ammo box
-   or first aid kit inside it won't go in: empty the case or take it out first. (Vanilla already
-   lets a filled case sit in a tent or car on its own, and that still works.) Admins can relax
-   this with `AllowFilledContainersInside`.
+2. **A stored bag holds what a bag on your back holds.** A filled protector case, ammo box,
+   first aid kit or teddy bear inside the backpack is fine, and so are filled pouches attached to
+   a plate carrier: the bag goes in exactly as you were carrying it. Nothing extra is allowed
+   either: vanilla never lets a loaded bag sit inside a bag, so it can't be stored that way.
+   Admins who want stored bags to hold plain items only can set `AllowFilledContainersInside`
+   to `0`.
 3. **A storage holding a loaded bag can't go inside another container.** A barrel with a loaded
    backpack in it won't fit in a truck's cargo until the backpack is taken out or emptied. You
    can still pick the barrel up and carry it.
@@ -67,7 +69,7 @@ change it with the server stopped. Players don't need the file.
     ],
     "StorageBlocked": [],
     "BagsBlocked": [],
-    "AllowFilledContainersInside": 0
+    "AllowFilledContainersInside": 1
 }
 ```
 
@@ -77,7 +79,7 @@ change it with the server stopped. Players don't need the file.
 | `Storage` | **Whitelist.** Storage that takes loaded bags |
 | `StorageBlocked` | **Blacklist.** Storage that never takes them, even if the whitelist covers it |
 | `BagsBlocked` | Bags and clothing that can never be stored loaded (they still store empty) |
-| `AllowFilledContainersInside` | `1` lets a stored bag hold filled cases (one more level) |
+| `AllowFilledContainersInside` | `1` (default): a stored bag may hold filled cases, as it can on your back. `0`: plain items only, so filled cases have to be emptied or taken out first |
 
 Every entry is a class name, and it also covers everything built on that class. So `Transport`
 covers all vehicles, while `OffroadHatchback` covers only the Ada (in every colour). Names are

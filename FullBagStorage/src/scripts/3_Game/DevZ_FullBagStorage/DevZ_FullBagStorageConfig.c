@@ -28,10 +28,11 @@ class DevZ_FullBagStorageConfig
 	// Bags and clothing that can never be stored loaded (they still store empty, as in vanilla).
 	ref TStringArray BagsBlocked;
 
-	// 0 = a stored bag may only hold plain items: a bag with a filled case in it (a protector case,
-	// ammo box, first aid kit... with things inside) has to have the case emptied or taken out
-	// first. 1 = filled cases inside a stored bag are fine (one more level of nesting).
-	int AllowFilledContainersInside = 0;
+	// 1 = a stored bag may hold whatever a bag on your back may hold, filled cases included (a
+	// protector case, ammo box, first aid kit, teddy bear... with things inside, and filled pouches
+	// attached to a vest). 0 = strict: a stored bag may only hold plain items, so a filled case has
+	// to be emptied or taken out first.
+	int AllowFilledContainersInside = 1;
 
 	protected static ref DevZ_FullBagStorageConfig s_Instance;
 	// Answers per class name, so the lists are only walked once per kind of item

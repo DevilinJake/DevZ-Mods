@@ -255,7 +255,7 @@ MODS = {
         ],
         [
             "Storage that takes loaded bags: every [b]vehicle[/b] (cars, trucks, boats), every [b]tent[/b] and shelter, and [b]barrels, sea chests and wooden crates[/b]. The storage has to be placed, not carried.",
-            "A stored bag holds plain items only: a backpack with a filled protector case or ammo box inside won't go in until the case is emptied or taken out. Set [b]AllowFilledContainersInside[/b] to 1 to allow it.",
+            "A stored bag holds what a bag on your back holds: filled protector cases, ammo boxes, first aid kits and vest pouches stay as they are. Set [b]AllowFilledContainersInside[/b] to 0 for plain items only.",
             "Settings file: [b]<profiles>\\DevZ_FullBagStorage\\Config.json[/b]. Change it with the server stopped; no rebuild needed.",
             "Before removing the mod for good, have players unpack: without it the game empties loaded bags found in storage at the next restart. Setting [b]Enabled[/b] to 0 is safe.",
         ],

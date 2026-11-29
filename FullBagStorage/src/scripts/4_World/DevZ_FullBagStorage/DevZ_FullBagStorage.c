@@ -2,8 +2,10 @@
 // buried stash: it has to be emptied before it fits in a tent, a barrel or a car. This mod lets
 // it go into storage loaded, one level deep:
 //
-//   storage (car, tent, barrel, crate...)  >  loaded bag  >  plain items
+//   storage (car, tent, barrel, crate...)  >  loaded bag  >  what a carried bag may hold
 //
+// - The bag keeps whatever vanilla lets a bag on your back hold, filled cases included (a server
+//   can switch those off with AllowFilledContainersInside 0).
 // - The storage has to be on the whitelist, and standing in the world (or attached to something
 //   that is, like a barrel on a rack): not carried, and not itself inside another container.
 // - Nothing can be put into a bag while it is stored (vanilla's own rule, left alone), so what
