@@ -7,7 +7,7 @@ Steam.
 
 1. **Build it, signed with the DevZ key:**
    ```powershell
-   .\build.ps1 <Name> -Key ..\signing\DevZ.biprivatekey
+   .\build.ps1 <Name> -Key ..\DayZ_Nasdara_Custom\signing\DevZ.biprivatekey
    ```
    The folder to upload is `build\@DevZ_<Name>` (`addons\`, `keys\DevZ.bikey`, `mod.cpp`).
    Server-side mods (AutoStack, InfectedDamage, CrashSafety, HouseRaidRules) build without `-Key`, and get the
